@@ -1,0 +1,1019 @@
+{
+  "info": {
+    "name": "PintarMenabung API",
+    "description": "REST API collection for PintarMenabung Financial Management Application - LKS SMK Jawa Barat 2026",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://XX.api-server-module.lksn.id",
+      "type": "string",
+      "description": "Replace XX with your computer number"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string",
+      "description": "Bearer token from login/register response"
+    }
+  ],
+  "item": [
+    {
+      "name": "A. Authentication",
+      "item": [
+        {
+          "name": "A1 - Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const json = pm.response.json();",
+                  "    if (json.data && json.data.token) {",
+                  "        pm.collectionVariables.set('token', json.data.token);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Dedi\",\n  \"email\": \"dedi@webtech.id\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            },
+            "description": "Register a new user account. Returns 201 with token on success."
+          },
+          "response": [
+            {
+              "name": "A1a - Success (201)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"full_name\": \"Dedi\",\n  \"email\": \"dedi@webtech.id\",\n  \"password\": \"password123\"\n}"},
+                "url": {"raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api","auth","register"]}
+              },
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Registration successful\",\n  \"data\": {\n    \"name\": \"Dedi\",\n    \"email\": \"dedi@webtech.id\",\n    \"updated_at\": \"2025-07-11T16:01:46.000000Z\",\n    \"created_at\": \"2025-07-11T16:01:46.000000Z\",\n    \"id\": 6,\n    \"token\": \"1|wwuOrgoVe4Xyj5dvUmnf6WTPTaA...\"\n  }\n}"
+            },
+            {
+              "name": "A1b - Invalid Field (422)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"full_name\": \"\",\n  \"email\": \"invalid\",\n  \"password\": \"123\"\n}"},
+                "url": {"raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api","auth","register"]}
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Invalid field\",\n  \"errors\": {\n    \"name\": [\"The name field is required.\"],\n    \"email\": [\"The email has already been taken.\"],\n    \"password\": [\"The password field must be at least 6 characters.\"]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "A2 - Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    if (json.data && json.data.token) {",
+                  "        pm.collectionVariables.set('token', json.data.token);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"budi@webtech.id\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Login with email and password. Returns 200 with token on success."
+          },
+          "response": [
+            {
+              "name": "A2a - Success (200)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"email\": \"budi@webtech.id\",\n  \"password\": \"password123\"\n}"},
+                "url": {"raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api","auth","login"]}
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Login successful\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Budi\",\n    \"email\": \"budi@webtech.id\",\n    \"created_at\": \"2025-07-11T16:01:38.000000Z\",\n    \"updated_at\": \"2025-07-11T16:01:38.000000Z\",\n    \"token\": \"2|0Q2TAdua0FOslp1F4cxfkrzQgkp...\"\n  }\n}"
+            },
+            {
+              "name": "A2b - Failed (401)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"email\": \"budi@webtech.id\",\n  \"password\": \"wrongpassword\"\n}"},
+                "url": {"raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api","auth","login"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Username or password incorrect\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "A3 - Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set('token', '');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "logout"]
+            },
+            "description": "Logout the current device. Deactivates the current token only."
+          },
+          "response": [
+            {
+              "name": "A3a - Success (200)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/auth/logout", "host": ["{{base_url}}"], "path": ["api","auth","logout"]}
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Logout successful\"\n}"
+            },
+            {
+              "name": "A3b - Invalid Token (401)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer invalid_token"}],
+                "url": {"raw": "{{base_url}}/api/auth/logout", "host": ["{{base_url}}"], "path": ["api","auth","logout"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B. Currency & Category",
+      "item": [
+        {
+          "name": "B1 - Get All Currencies",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/currencies",
+              "host": ["{{base_url}}"],
+              "path": ["api", "currencies"]
+            },
+            "description": "Get all available currencies for wallet creation."
+          },
+          "response": [
+            {
+              "name": "B1a - Success (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/currencies", "host": ["{{base_url}}"], "path": ["api","currencies"]}
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"message\": \"Get all currencies successful\",\n  \"data\": {\n    \"currencies\": [\n      {\n        \"id\": 1,\n        \"name\": \"US Dollar\",\n        \"symbol\": \"$\",\n        \"code\": \"USD\",\n        \"created_at\": \"2025-07-11T16:01:37...\",\n        \"updated_at\": \"2025-07-11T16:01:37...\"\n      }\n    ]\n  }\n}"
+            },
+            {
+              "name": "B1b - Invalid Token (401)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer invalid"}],
+                "url": {"raw": "{{base_url}}/api/currencies", "host": ["{{base_url}}"], "path": ["api","currencies"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "B2 - Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/categories",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories"]
+            },
+            "description": "Get all available categories (INCOME / EXPENSE) for transactions."
+          },
+          "response": [
+            {
+              "name": "B2a - Success (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/categories", "host": ["{{base_url}}"], "path": ["api","categories"]}
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Get all categories successful\",\n  \"data\": {\n    \"categories\": [\n      {\n        \"id\": 1,\n        \"name\": \"Outgoing Transfer\",\n        \"icon\": \"⬆\",\n        \"type\": \"EXPENSE\",\n        \"created_at\": \"2025-07-11T16:01:38...\",\n        \"updated_at\": \"2025-07-11T16:01:38...\"\n      }\n    ]\n  }\n}"
+            },
+            {
+              "name": "B2b - Invalid Token (401)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer invalid"}],
+                "url": {"raw": "{{base_url}}/api/categories", "host": ["{{base_url}}"], "path": ["api","categories"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C. Wallet",
+      "item": [
+        {
+          "name": "C1 - Add Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Savings\",\n  \"currency_code\": \"IDR\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/wallets",
+              "host": ["{{base_url}}"],
+              "path": ["api", "wallets"]
+            },
+            "description": "Add a new wallet. Requires name and valid currency_code."
+          },
+          "response": [
+            {
+              "name": "C1a - Success (201)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"name\": \"Savings\",\n  \"currency_code\": \"IDR\"\n}"},
+                "url": {"raw": "{{base_url}}/api/wallets", "host": ["{{base_url}}"], "path": ["api","wallets"]}
+              },
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Wallet added successful\",\n  \"data\": {\n    \"name\": \"Savings\",\n    \"user_id\": 1,\n    \"updated_at\": \"2025-07-11T16:22:44.000000Z\",\n    \"created_at\": \"2025-07-11T16:22:44.000000Z\",\n    \"id\": 26,\n    \"currency_code\": \"IDR\"\n  }\n}"
+            },
+            {
+              "name": "C1b - Invalid Field (422)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"name\": \"\",\n  \"currency_code\": \"INVALID\"\n}"},
+                "url": {"raw": "{{base_url}}/api/wallets", "host": ["{{base_url}}"], "path": ["api","wallets"]}
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Invalid field\",\n  \"errors\": {\n    \"name\": [\"The name field is required.\"],\n    \"currency_code\": [\"The selected currency code is invalid.\"]\n  }\n}"
+            },
+            {
+              "name": "C1c - Invalid Token (401)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer invalid"}],
+                "body": {"mode": "raw", "raw": "{}"},
+                "url": {"raw": "{{base_url}}/api/wallets", "host": ["{{base_url}}"], "path": ["api","wallets"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "C2 - Update Wallet",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cash IDR\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/wallets/:walletId",
+              "host": ["{{base_url}}"],
+              "path": ["api", "wallets", ":walletId"],
+              "variable": [
+                {
+                  "key": "walletId",
+                  "value": "1",
+                  "description": "The ID of the wallet to update"
+                }
+              ]
+            },
+            "description": "Update wallet name. Only the owner can update."
+          },
+          "response": [
+            {
+              "name": "C2a - Success (200)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"name\": \"Cash IDR\"\n}"},
+                "url": {"raw": "{{base_url}}/api/wallets/1", "host": ["{{base_url}}"], "path": ["api","wallets","1"]}
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Wallet updated successful\",\n  \"data\": {\n    \"id\": 1,\n    \"user_id\": 1,\n    \"name\": \"Cash IDR\",\n    \"created_at\": \"2025-07-11T16:01:38.000000Z\",\n    \"updated_at\": \"2025-07-11T16:26:25.000000Z\",\n    \"deleted_at\": null,\n    \"currency_code\": \"IDR\"\n  }\n}"
+            },
+            {
+              "name": "C2b - Not Found (404)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"name\": \"Test\"\n}"},
+                "url": {"raw": "{{base_url}}/api/wallets/99999", "host": ["{{base_url}}"], "path": ["api","wallets","99999"]}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Not found\"\n}"
+            },
+            {
+              "name": "C2c - Forbidden (403)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"name\": \"Test\"\n}"},
+                "url": {"raw": "{{base_url}}/api/wallets/2", "host": ["{{base_url}}"], "path": ["api","wallets","2"]}
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Forbidden access\"\n}"
+            },
+            {
+              "name": "C2d - Invalid Token (401)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer invalid"}],
+                "body": {"mode": "raw", "raw": "{}"},
+                "url": {"raw": "{{base_url}}/api/wallets/1", "host": ["{{base_url}}"], "path": ["api","wallets","1"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "C3 - Delete Wallet",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/wallets/:walletId",
+              "host": ["{{base_url}}"],
+              "path": ["api", "wallets", ":walletId"],
+              "variable": [
+                {
+                  "key": "walletId",
+                  "value": "1",
+                  "description": "The ID of the wallet to delete"
+                }
+              ]
+            },
+            "description": "Delete a wallet. Only the owner can delete."
+          },
+          "response": [
+            {
+              "name": "C3a - Success (200)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/wallets/1", "host": ["{{base_url}}"], "path": ["api","wallets","1"]}
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Wallet deleted successful\"\n}"
+            },
+            {
+              "name": "C3b - Not Found (404)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/wallets/99999", "host": ["{{base_url}}"], "path": ["api","wallets","99999"]}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Not found\"\n}"
+            },
+            {
+              "name": "C3c - Forbidden (403)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/wallets/2", "host": ["{{base_url}}"], "path": ["api","wallets","2"]}
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Forbidden access\"\n}"
+            },
+            {
+              "name": "C3d - Invalid Token (401)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer invalid"}],
+                "url": {"raw": "{{base_url}}/api/wallets/1", "host": ["{{base_url}}"], "path": ["api","wallets","1"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "C4 - Get All Wallets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/wallets",
+              "host": ["{{base_url}}"],
+              "path": ["api", "wallets"]
+            },
+            "description": "Get all wallets owned by the logged-in user, including current balance."
+          },
+          "response": [
+            {
+              "name": "C4a - Success (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/wallets", "host": ["{{base_url}}"], "path": ["api","wallets"]}
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Get all wallets successful\",\n  \"data\": {\n    \"wallets\": [\n      {\n        \"id\": 2,\n        \"user_id\": 1,\n        \"name\": \"Bank\",\n        \"created_at\": \"2025-07-11T16:01:38...\",\n        \"updated_at\": \"2025-07-11T16:01:38...\",\n        \"deleted_at\": null,\n        \"currency_code\": \"IDR\",\n        \"balance\": 12250000\n      }\n    ]\n  }\n}"
+            },
+            {
+              "name": "C4b - Invalid Token (401)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer invalid"}],
+                "url": {"raw": "{{base_url}}/api/wallets", "host": ["{{base_url}}"], "path": ["api","wallets"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "C5 - Get Detail Wallet",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/wallets/:walletId",
+              "host": ["{{base_url}}"],
+              "path": ["api", "wallets", ":walletId"],
+              "variable": [
+                {
+                  "key": "walletId",
+                  "value": "1",
+                  "description": "The ID of the wallet"
+                }
+              ]
+            },
+            "description": "Get detail of a specific wallet including its balance."
+          },
+          "response": [
+            {
+              "name": "C5a - Success (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/wallets/1", "host": ["{{base_url}}"], "path": ["api","wallets","1"]}
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Get detail wallet successful\",\n  \"data\": {\n    \"id\": 1,\n    \"user_id\": 1,\n    \"name\": \"Cash IDR\",\n    \"created_at\": \"2025-07-11T16:01:38.000000Z\",\n    \"updated_at\": \"2025-07-11T16:26:25.000000Z\",\n    \"deleted_at\": null,\n    \"currency_code\": \"IDR\",\n    \"balance\": 4865000\n  }\n}"
+            },
+            {
+              "name": "C5b - Not Found (404)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/wallets/99999", "host": ["{{base_url}}"], "path": ["api","wallets","99999"]}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Not found\"\n}"
+            },
+            {
+              "name": "C5c - Forbidden (403)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/wallets/2", "host": ["{{base_url}}"], "path": ["api","wallets","2"]}
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Forbidden access\"\n}"
+            },
+            {
+              "name": "C5d - Invalid Token (401)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer invalid"}],
+                "url": {"raw": "{{base_url}}/api/wallets/1", "host": ["{{base_url}}"], "path": ["api","wallets","1"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "D. Transaction",
+      "item": [
+        {
+          "name": "D1 - Add Transaction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"wallet_id\": 1,\n  \"category_id\": 3,\n  \"amount\": 50000,\n  \"date\": \"2025-07-31\",\n  \"note\": \"starbucks\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/transactions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transactions"]
+            },
+            "description": "Add a new transaction. Income increases balance, Expense decreases balance."
+          },
+          "response": [
+            {
+              "name": "D1a - Success (201)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"wallet_id\": 1,\n  \"category_id\": 3,\n  \"amount\": 50000,\n  \"date\": \"2025-07-31\",\n  \"note\": \"starbucks\"\n}"},
+                "url": {"raw": "{{base_url}}/api/transactions", "host": ["{{base_url}}"], "path": ["api","transactions"]}
+              },
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Transaction added successful\",\n  \"data\": {\n    \"category_id\": 3,\n    \"wallet_id\": 1,\n    \"amount\": 50000,\n    \"note\": \"starbucks\",\n    \"date\": \"2025-07-31\",\n    \"updated_at\": \"2025-07-11T16:44:09.000000Z\",\n    \"created_at\": \"2025-07-11T16:44:09.000000Z\",\n    \"id\": 842\n  }\n}"
+            },
+            {
+              "name": "D1b - Invalid Field (422)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"wallet_id\": 99999,\n  \"category_id\": 99999,\n  \"amount\": 0,\n  \"date\": \"invalid-date\"\n}"},
+                "url": {"raw": "{{base_url}}/api/transactions", "host": ["{{base_url}}"], "path": ["api","transactions"]}
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Invalid field\",\n  \"errors\": {\n    \"name\": [\"The name field is required.\"],\n    \"currency_code\": [\"The selected currency code is invalid.\"]\n  }\n}"
+            },
+            {
+              "name": "D1c - Invalid Token (401)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer invalid"}],
+                "body": {"mode": "raw", "raw": "{}"},
+                "url": {"raw": "{{base_url}}/api/transactions", "host": ["{{base_url}}"], "path": ["api","transactions"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "D2 - Delete Transaction",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/transactions/:transactionId",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transactions", ":transactionId"],
+              "variable": [
+                {
+                  "key": "transactionId",
+                  "value": "842",
+                  "description": "The ID of the transaction to delete"
+                }
+              ]
+            },
+            "description": "Delete a transaction. Only the owner can delete."
+          },
+          "response": [
+            {
+              "name": "D2a - Success (200)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/transactions/842", "host": ["{{base_url}}"], "path": ["api","transactions","842"]}
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Transaction deleted successful\"\n}"
+            },
+            {
+              "name": "D2b - Not Found (404)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/transactions/99999", "host": ["{{base_url}}"], "path": ["api","transactions","99999"]}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Not found\"\n}"
+            },
+            {
+              "name": "D2c - Forbidden (403)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/transactions/1", "host": ["{{base_url}}"], "path": ["api","transactions","1"]}
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Forbidden access\"\n}"
+            },
+            {
+              "name": "D2d - Invalid Token (401)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer invalid"}],
+                "url": {"raw": "{{base_url}}/api/transactions/842", "host": ["{{base_url}}"], "path": ["api","transactions","842"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "D3 - Get Transactions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/transactions?page=1&per_page=25",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transactions"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (default: 1)"
+                },
+                {
+                  "key": "per_page",
+                  "value": "25",
+                  "description": "Items per page (default: 25)"
+                },
+                {
+                  "key": "month",
+                  "value": "7",
+                  "description": "Filter by month (1-12)",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "2025",
+                  "description": "Filter by year",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all transactions ordered by date descending. Supports pagination and month/year filtering."
+          },
+          "response": [
+            {
+              "name": "D3a - Success (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/transactions?page=1&per_page=25", "host": ["{{base_url}}"], "path": ["api","transactions"], "query": [{"key":"page","value":"1"},{"key":"per_page","value":"25"}]}
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"current_page\": 1,\n  \"data\": [\n    {\n      \"id\": 842,\n      \"category_id\": 3,\n      \"wallet_id\": 1,\n      \"amount\": 50000,\n      \"note\": \"starbucks\",\n      \"date\": \"2025-07-31\",\n      \"created_at\": \"2025-07-11T16:44:09.000000Z\",\n      \"updated_at\": \"2025-07-11T16:44:09.000000Z\",\n      \"wallet\": {\n        \"id\": 1,\n        \"user_id\": 1,\n        \"name\": \"Savings IDR\",\n        \"created_at\": \"2025-07-11T16:01:38.000000Z\",\n        \"updated_at\": \"2025-07-11T16:26:25.000000Z\",\n        \"deleted_at\": null,\n        \"currency_code\": \"IDR\"\n      },\n      \"category\": {\n        \"id\": 3,\n        \"name\": \"Food & Drinks\",\n        \"icon\": \"🍔\",\n        \"type\": \"EXPENSE\",\n        \"created_at\": \"2025-07-11T16:01:38.000000Z\",\n        \"updated_at\": \"2025-07-11T16:01:38.000000Z\"\n      }\n    }\n  ],\n  \"from\": 1,\n  \"last_page\": 170,\n  \"per_page\": 1,\n  \"to\": 1,\n  \"total\": 170\n}"
+            },
+            {
+              "name": "D3b - Invalid Token (401)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer invalid"}],
+                "url": {"raw": "{{base_url}}/api/transactions", "host": ["{{base_url}}"], "path": ["api","transactions"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "E. Financial Report",
+      "item": [
+        {
+          "name": "E1 - Get Summary by Expense Category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reports/summary-by-category/expense",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reports", "summary-by-category", "expense"],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "7",
+                  "description": "Filter by month (1-12)",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "2025",
+                  "description": "Filter by year",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get a summary of expense transactions grouped by category. Supports optional month/year filter."
+          },
+          "response": [
+            {
+              "name": "E1a - Success (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/reports/summary-by-category/expense", "host": ["{{base_url}}"], "path": ["api","reports","summary-by-category","expense"]}
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Get summary by expense category successful\",\n  \"data\": {\n    \"summary\": [\n      {\n        \"category\": {\n          \"id\": 13,\n          \"name\": \"Groceries\",\n          \"icon\": \"🛒\",\n          \"color\": \"#55EFC4\",\n          \"type\": \"EXPENSE\",\n          \"created_at\": \"2025-07-28T02:37:46.000000Z\",\n          \"updated_at\": \"2025-07-28T02:37:46.000000Z\"\n        },\n        \"amount\": 50000\n      }\n    ]\n  }\n}"
+            },
+            {
+              "name": "E1b - Invalid Token (401)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer invalid"}],
+                "url": {"raw": "{{base_url}}/api/reports/summary-by-category/expense", "host": ["{{base_url}}"], "path": ["api","reports","summary-by-category","expense"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "E2 - Get Summary by Income Category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reports/summary-by-category/income",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reports", "summary-by-category", "income"],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "7",
+                  "description": "Filter by month (1-12)",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "2025",
+                  "description": "Filter by year",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get a summary of income transactions grouped by category. Supports optional month/year filter."
+          },
+          "response": [
+            {
+              "name": "E2a - Success (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+                "url": {"raw": "{{base_url}}/api/reports/summary-by-category/income", "host": ["{{base_url}}"], "path": ["api","reports","summary-by-category","income"]}
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Get summary by income category successful\",\n  \"data\": {\n    \"summary\": [\n      {\n        \"category\": {\n          \"id\": 2,\n          \"name\": \"Incoming Transfer\",\n          \"icon\": \"⬇\",\n          \"color\": \"#00B894\",\n          \"type\": \"INCOME\",\n          \"created_at\": \"2025-07-28T02:37:46.000000Z\",\n          \"updated_at\": \"2025-07-28T02:37:46.000000Z\"\n        },\n        \"amount\": 1050000\n      }\n    ]\n  }\n}"
+            },
+            {
+              "name": "E2b - Invalid Token (401)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "Bearer invalid"}],
+                "url": {"raw": "{{base_url}}/api/reports/summary-by-category/income", "host": ["{{base_url}}"], "path": ["api","reports","summary-by-category","income"]}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
